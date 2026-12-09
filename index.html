@@ -623,6 +623,21 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
 .eyebrow::before { display: none; }
 .frise-bg .womb em { font-family: var(--text); font-size: .8rem; font-weight: 700; }
 .pn-foot p { font-family: var(--text) !important; font-size: 1rem !important; font-weight: 700; color: var(--ink-soft) !important; }
+
+/* Sphères sous le schéma */
+.venn-title { text-align: center; font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--navy); margin: 0 0 10px; }
+.spheres { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.spheres li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; background: #fff; border-radius: 14px; padding: 9px 14px; box-shadow: 0 8px 20px -16px rgba(0,60,107,.6); font-size: .92rem; }
+.spheres li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+.spheres strong { font-family: var(--display); font-weight: 600; font-size: 1rem; min-width: 92px; }
+.spheres span { color: var(--ink-soft); }
+.s-green::before { background: var(--green); } .s-green strong { color: var(--green-text); }
+.s-blue::before { background: var(--blue); } .s-blue strong { color: var(--blue-text); }
+.s-orange::before { background: var(--orange); } .s-orange strong { color: var(--orange-text); }
+.q-intro .sub { margin-bottom: .6em; }
+/* Étapes : 1 et 2 à gauche, 3 et 4 à droite */
+.steps { grid-template-rows: repeat(2, auto); grid-auto-flow: column; }
+@media (max-width: 640px) { .steps { grid-template-rows: none; grid-auto-flow: row; } .spheres strong { min-width: 0; } }
 </style>
 </head>
 <body>
@@ -653,19 +668,20 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <div class="hero-copy">
         <p class="pill"><span class="dots" aria-hidden="true"><i class="d-blue"></i><i class="d-green"></i><i class="d-orange"></i></span>Intégration des réflexes archaïques · Le Mans</p>
         <h1>Retrouver un corps qui <span class="u">soutient</span>,<br><em>plutôt qu'un corps qui <span class="hand-word">retient</span>.</em></h1>
-        <p class="lead">J'accompagne bébés, enfants, adolescents et adultes avec des mouvements doux, simples et ludiques, pour poser des fondations solides au développement moteur, émotionnel et aux apprentissages.</p>
+        <p class="lead">J'accompagne bébés, enfants, adolescents et adultes avec des mouvements doux, simples et ludiques, pour poser des fondations solides au développement moteur, émotionnel et cognitif.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-lg">Prendre rendez-vous<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="#reflexes" class="btn btn-ghost btn-lg">Découvrir l'approche</a>
         </div>
         <ul class="facts">
           <li><strong>1 h 30</strong><span>de bilan complet</span></li>
-          <li><strong>0 → 99</strong><span>ans, à tout âge</span></li>
+          <li><strong>Dès 3-4 mois</strong><span>et jusqu'à l'âge adulte</span></li>
           <li><strong>Arc-en-Flex</strong><span>protocoles utilisés</span></li>
         </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="venn" viewBox="0 0 440 440">
+      <div class="hero-art">
+        <p class="venn-title">Les réflexes archaïques jouent sur 3 sphères :</p>
+        <svg class="venn" aria-hidden="true" viewBox="0 0 440 440">
           <defs>
             <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0085e4"/><stop offset=".5" stop-color="#099e3d"/><stop offset="1" stop-color="#fe9401"/></linearGradient>
           </defs>
@@ -678,18 +694,20 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
           </g>
           <g class="lbl">
             <path d="M210 92c-4-3-9-3-13-2v16c4-1 9-1 13 2 4-3 9-3 13-2V90c-4-1-9-1-13 2zM210 92v16" transform="translate(10 0)"/>
-            <text x="220" y="140">Apprendre</text>
+            <text x="220" y="140">Cognitif</text>
             <g transform="translate(108 270)"><circle cx="16" cy="-6" r="4"/><path d="M6 6l7-4 5 4 6 1M13 2l-3 10 6 4-2 8M10 12l-6 8"/></g>
-            <text x="128" y="322">Bouger</text>
+            <text x="132" y="322">Postural</text>
             <path d="M322 272s-13-8-13-17a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 9-13 17-13 17z"/>
-            <text x="318" y="322">Ressentir</text>
+            <text x="312" y="322">Émotionnel</text>
           </g>
           <circle cx="220" cy="232" r="30" fill="#fff"/>
           <path d="M220 248v-20M220 236c-7 0-10-5-10-10 7 0 10 4 10 10zM220 232c0-6 4-10 10-10 0 6-4 10-10 10z" fill="none" stroke="#003c6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="tag t1"><i class="d-blue"></i>Équilibre</span>
-        <span class="tag t2"><i class="d-green"></i>Concentration</span>
-        <span class="tag t3"><i class="d-orange"></i>Sérénité</span>
+        <ul class="spheres">
+          <li class="s-green"><strong>Cognitif</strong><span>Apprentissages · Mémoire · Concentration</span></li>
+          <li class="s-blue"><strong>Postural</strong><span>Posture · Équilibre · Motricité</span></li>
+          <li class="s-orange"><strong>Émotionnel</strong><span>Confiance en soi · Sérénité · Gestion du stress</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -699,7 +717,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <div class="section-head center">
         <p class="eyebrow">Trois dimensions liées</p>
         <h2>Le corps, les apprentissages <span class="hand">&amp; les émotions</span></h2>
-        <p class="sub">Les réflexes archaïques sont à la base de notre développement. Lorsqu'ils restent actifs, ils peuvent peser sur ces trois dimensions à la fois.</p>
+        <p class="sub">Les réflexes archaïques sont à la base de notre développement. Lorsqu'ils restent actifs, ils peuvent peser sur ces trois dimensions.</p>
       </div>
       <div class="pillars">
         <article class="pillar c-blue">
@@ -725,8 +743,8 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
     <div class="container q-layout">
       <div class="q-intro">
         <p class="eyebrow">Quelques questions</p>
-        <h2>Mon <span class="hand big">enfant…</span></h2>
         <p class="sub">Certains signes du quotidien peuvent être liés à des réflexes archaïques encore actifs.</p>
+        <h2 class="q-h2">Mon <span class="hand big">enfant…</span></h2>
       </div>
       <div class="questions">
         <details class="q c-blue">
@@ -742,9 +760,9 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
           <div class="q-body">
             <p>Peut-être que l'enfant est gêné par quelques réflexes encore actifs. Voici quelques exemples :</p>
             <ul>
-              <li><strong>Le RTAC</strong> (réflexe tonique asymétrique du cou), lié au passage de la ligne médiane, à la coordination œil-main, au repérage spatial et à la lecture ou l'écriture.</li>
-              <li><strong>Le RTSC</strong> (réflexe tonique symétrique du cou), associé à la vision binoculaire, à la posture assise et à l'attention.</li>
-              <li><strong>Le RTL</strong> (réflexe tonique labyrinthique), impliqué dans l'équilibre, la posture et le passage du regard entre le tableau et le cahier.</li>
+              <li><strong>Le RTAC</strong> (réflexe tonique asymétrique du cou), lié au passage de la ligne médiane, à la coordination œil-main, au repérage spatial et à la lecture ou l'écriture (très fréquent en cas de TND, troubles dys…).</li>
+              <li><strong>Le RTSC</strong> (réflexe tonique symétrique du cou), associé à la vision binoculaire, au passage du regard entre le tableau et le cahier, à la posture assise et à l'attention.</li>
+              <li><strong>Le RTL</strong> (réflexe tonique labyrinthique), impliqué dans l'équilibre, la posture, le repérage espace-temps et la mémoire.</li>
             </ul>
             <a href="#contact" class="btn btn-small">Me contacter</a>
           </div>
@@ -782,7 +800,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
         <p class="sub">Il n'est jamais trop tard pour offrir au corps l'occasion de compléter ce qui ne l'a pas été.</p>
       </div>
       <div class="cards">
-        <article class="card"><span class="age">Dès la naissance</span><div class="card-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8"/><path d="M12 40c1-8 6-12 12-12s11 4 12 12"/><path d="M20 17h.01M28 17h.01"/></svg></div><h3>Bébés</h3><p>Naissance difficile, pleurs fréquents, troubles du sommeil, tensions, asymétries, développement moteur à soutenir.</p></article>
+        <article class="card"><span class="age">À partir de 3-4 mois</span><div class="card-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8"/><path d="M12 40c1-8 6-12 12-12s11 4 12 12"/><path d="M20 17h.01M28 17h.01"/></svg></div><h3>Bébés</h3><p>Naissance difficile, pleurs fréquents, troubles du sommeil, tensions, asymétries, développement moteur à soutenir.</p></article>
         <article class="card"><span class="age">Maternelle &amp; primaire</span><div class="card-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="5"/><path d="M24 17v13M24 21l-9 6M24 21l9-6M24 30l-6 10M24 30l6 10"/></svg></div><h3>Enfants</h3><p>Difficultés d'attention, d'écriture, de lecture, maladresse, agitation, émotions débordantes, anxiété.</p></article>
         <article class="card"><span class="age">Collège &amp; lycée</span><div class="card-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18l16-8 16 8-16 8z"/><path d="M14 21v9c3 3 7 4 10 4s7-1 10-4v-9M40 18v10"/></svg></div><h3>Adolescents</h3><p>Fatigue scolaire, manque de confiance, posture, organisation, stress des examens, besoin d'ancrage.</p></article>
         <article class="card"><span class="age">À tout âge</span><div class="card-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M17 27c2 3 4 4 7 4s5-1 7-4M19 20h.01M29 20h.01"/></svg></div><h3>Adultes</h3><p>Stress chronique, hypersensibilité, tensions corporelles, difficultés de concentration, besoin de se reconnecter à soi.</p></article>
@@ -888,7 +906,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <div class="how">
         <h2>Comment <span class="hand">les intégrer ?</span></h2>
         <ol class="how-steps">
-          <li><span class="hs-n">1</span><h3>Le bilan</h3><p>J'observe les réflexes à travers des mouvements simples et ludiques.</p></li>
+          <li><span class="hs-n">1</span><h3>Le bilan</h3><p>J'observe les réflexes à travers des mouvements ludiques.</p></li>
           <li><span class="hs-n">2</span><h3>Les mouvements</h3><p>Des mouvements doux issus des protocoles Arc-en-Flex, appris ensemble en séance.</p></li>
           <li><span class="hs-n">3</span><h3>Le quotidien</h3><p>Quelques minutes par jour à la maison, pour que le corps termine son travail.</p></li>
         </ol>
@@ -911,11 +929,11 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
     <div class="container">
       <div class="section-head">
         <h2>Comment se déroule l'accompagnement ?</h2>
-        <p class="sub">J'utilise les protocoles de la méthode Arc-en-Flex.</p>
+        <p class="sub">J'utilise les protocoles de la méthode Arc-en-Flex, une approche qui permet d'évaluer et de remodeler nos réflexes archaïques et de vie, tout en douceur.</p>
       </div>
       <ol class="steps">
-        <li><span class="step-num">1</span><div><h3>Le bilan</h3><p>Un temps d'échange sur l'histoire, les besoins et les objectifs, puis une observation des réflexes à travers des mouvements ludiques et simples.</p></div></li>
-        <li><span class="step-num">2</span><div><h3>Les mouvements d'intégration</h3><p>Des mouvements doux et des jeux corporels adaptés à l'âge, réalisés ensemble en séance.</p></div></li>
+        <li><span class="step-num">1</span><div><h3>Le bilan</h3><p>Un temps d'échange sur l'histoire, les besoins et les objectifs, puis une observation des réflexes à travers des mouvements ludiques.</p></div></li>
+        <li><span class="step-num">2</span><div><h3>Les mouvements d'intégration</h3><p>Remodelage du ou des réflexes prioritaires, pratique de mouvements doux et de jeux corporels adaptés à l'âge, réalisés ensemble en séance. Nous établissons ensemble un petit programme pour les semaines à venir.</p></div></li>
         <li><span class="step-num">3</span><div><h3>La pratique à la maison</h3><p>Quelques minutes par jour d'exercices personnalisés, faciles à intégrer dans le quotidien de la famille.</p></div></li>
         <li><span class="step-num">4</span><div><h3>Le suivi mensuel</h3><p>Une séance par mois pour observer l'évolution et faire avancer le programme.</p></div></li>
       </ol>
@@ -989,10 +1007,10 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
   <section class="section" data-page="faq">
     <div class="container narrow">
             <div class="faq">
-        <details><summary>Comment se passe le premier rendez-vous ?</summary><p>Le premier rendez-vous est un bilan d'1 h 30. Nous échangeons sur l'histoire et les besoins, puis j'observe les réflexes à travers des mouvements simples. Vous repartez avec des exercices à faire à la maison.</p></details>
+        <details><summary>Comment se passe le premier rendez-vous ?</summary><p>Le premier rendez-vous est un bilan d'1 h 30. Nous échangeons sur l'histoire et les besoins, puis j'observe les réflexes à travers des mouvements ludiques. Vous repartez avec des exercices à faire à la maison.</p></details>
         <details><summary>Combien de séances faut-il prévoir ?</summary><p>Cela dépend de chaque personne. Après le bilan, l'accompagnement se poursuit avec une séance par mois et une pratique quotidienne courte à la maison entre chaque rendez-vous.</p></details>
         <details><summary>Puis-je venir avec mes deux enfants ?</summary><p>Oui, une séance avec deux enfants est possible. Elle dure 1 h 30 et coûte 80 €.</p></details>
-        <details><summary>Dès quel âge peut-on consulter ?</summary><p>Dès les premières semaines de vie, et sans limite d'âge. Les mouvements sont toujours adaptés à l'âge et aux capacités de la personne.</p></details>
+        <details><summary>Dès quel âge peut-on consulter ?</summary><p>À partir de 3-4 mois, et sans limite d'âge. Les mouvements sont toujours adaptés à l'âge et aux capacités de la personne.</p></details>
         <details><summary>Que faut-il prévoir pour la séance ?</summary><p>Une tenue confortable permettant de bouger librement. Pour les bébés, une couverture et de quoi les changer. Les parents sont présents durant les séances des enfants.</p></details>
         <details><summary>Est-ce un soin médical ?</summary><p>Non. L'intégration des réflexes archaïques est une approche complémentaire. Elle ne remplace en aucun cas un diagnostic ou un suivi médical, paramédical ou psychologique, avec lesquels elle peut s'articuler.</p></details>
         <details><summary>Les séances sont-elles remboursées ?</summary><p>Elles ne sont pas prises en charge par la Sécurité sociale. Certaines mutuelles peuvent proposer une participation : renseignez-vous auprès de la vôtre.</p></details>
@@ -1128,13 +1146,13 @@ const RX = [
   { id: 'rtsc', name: 'RTSC', full: 'Tonique symétrique du cou', dom: 'green', domName: 'Apprentissages',
     from: 47.5, to: 66, appear: 'vers 6 à 9 mois', integ: 'vers 9 à 11 mois',
     what: "Quand la tête se lève, les bras se tendent et les jambes se plient ; quand elle se baisse, c'est l'inverse. Il aide le bébé à se redresser pour passer au quatre pattes.",
-    tags: ['Posture assise', 'Vision binoculaire', 'Attention'],
-    signs: ["S'avachit sur sa chaise ou s'y enroule les jambes", "S'assoit en W au sol", "A peu ou pas marché à quatre pattes", "A du mal à recopier ce qui est au tableau"] },
+    tags: ['Posture assise', 'Vision binoculaire', 'Regard tableau-cahier', 'Attention'],
+    signs: ["S'avachit sur sa chaise ou s'y enroule les jambes", "S'assoit en W au sol", "A peu ou pas marché à quatre pattes", "A du mal à recopier ce qui est au tableau", "Se fatigue en passant du tableau au cahier"] },
   { id: 'rtl', name: 'RTL', full: 'Tonique labyrinthique', dom: 'blue', domName: 'Mouvement',
     from: 7.7, to: 100, appear: 'pendant la grossesse', integ: "jusqu'à 3 ans environ",
     what: "Lié à l'oreille interne : quand la tête part vers l'avant ou vers l'arrière, tout le corps se plie ou s'étire. Il installe peu à peu l'équilibre et le tonus.",
-    tags: ['Équilibre', 'Posture', 'Regard tableau-cahier'],
-    signs: ["Est sujet au mal des transports", "Se tient voûté ou marche sur la pointe des pieds", "A du mal avec les roulades ou les galipettes", "Se fatigue en passant du tableau au cahier", "Tombe ou trébuche souvent"] },
+    tags: ['Équilibre', 'Posture', 'Repérage espace-temps', 'Mémoire'],
+    signs: ["Est sujet au mal des transports", "Se tient voûté ou marche sur la pointe des pieds", "A du mal avec les roulades ou les galipettes", "Tombe ou trébuche souvent"] },
   { id: 'galant', name: 'Galant & Perez', full: 'Les réflexes spinaux', dom: 'blue', domName: 'Mouvement',
     from: 12.8, to: 58.75, appear: '20e semaine de grossesse', integ: 'dans la 1re année',
     what: "Une stimulation le long du dos déclenche une réaction du bassin ou de tout le dos. Ces réflexes aident le bébé à se frayer un chemin pendant la naissance.",
