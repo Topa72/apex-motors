@@ -838,6 +838,27 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
 .foot-links .topa:hover { color: #fff; text-decoration: underline; }
 .foot-note { font-size: .82rem; color: #93aecb; margin-top: 10px; }
 @media (max-width: 640px) { .foot-bottom { flex-direction: column; align-items: flex-start; } .foot-links { flex-direction: column; align-items: flex-start; } }
+
+/* Pages légales v2 */
+.legal-lead + p { margin-top: 4px; }
+.info-list { list-style: none; padding: 0; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.info-list li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 11px 18px; color: var(--ink); border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.info-list li:first-child { border-top: 0; }
+.info-list span { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--ink-soft); padding-top: 3px; }
+.check-list { margin: 0 0 12px; padding-left: 1.2em; color: var(--ink-soft); display: grid; gap: 6px; }
+.dp-grid { display: grid; gap: 14px; margin-bottom: 12px; }
+.dp-row { border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.dp-row h3 { font-size: 1.02rem; margin: 0 0 10px; color: var(--ink); }
+.dp-row dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin: 0; }
+.dp-row dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--ink-soft); padding-top: 3px; }
+.dp-row dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.rights { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; color: var(--ink-soft); }
+.rights strong { color: var(--ink); margin-right: 6px; }
+.rights strong::after { content: " :"; }
+@media (max-width: 560px) {
+  .info-list li, .dp-row dl { grid-template-columns: 1fr; gap: 2px; }
+  .dp-row dd { margin-bottom: 8px; }
+}
 </style>
 </head>
 <body>
@@ -1276,38 +1297,53 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <p class="crumb"><a href="#accueil">Accueil</a><span aria-hidden="true">›</span>Mentions légales</p>
       <h1>Mentions légales</h1>
       <p class="legal-date">Dernière mise à jour : décembre 2026</p>
+      <p class="legal-lead">Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), voici les informations relatives à l'éditrice et à l'hébergeur de ce site.</p>
 
-      <h2>Éditrice du site</h2>
-      <p>Adeline Le Bras, praticienne en intégration des réflexes archaïques<br>
-      Statut : <mark class="todo">[À compléter : statut juridique, par ex. « Entrepreneur individuel (EI) »]</mark><br>
-      SIRET : <mark class="todo">[À compléter : numéro SIRET]</mark><br>
-      Adresse professionnelle : Cabinet pluridisciplinaire, 11 avenue Frédéric Auguste Bartholdi, 72000 Le Mans<br>
-      Téléphone : 06 81 63 14 32<br>
-      E-mail : <a href="mailto:adeline.reflexes@gmail.com">adeline.reflexes@gmail.com</a></p>
-      <p>Directrice de la publication : Adeline Le Bras.</p>
+      <h2>1. Éditrice du site</h2>
+      <ul class="info-list">
+        <li><span>Nom</span>Adeline Le Bras, praticienne en intégration des réflexes archaïques</li>
+        <li><span>Statut</span><mark class="todo">[À compléter : statut juridique, par ex. « Entrepreneur individuel (EI) »]</mark></li>
+        <li><span>SIRET</span><mark class="todo">[À compléter : numéro SIRET]</mark></li>
+        <li><span>TVA</span><mark class="todo">[À compléter : numéro de TVA intracommunautaire, ou « TVA non applicable, article 293 B du CGI »]</mark></li>
+        <li><span>Adresse</span>Cabinet pluridisciplinaire, 11 avenue Frédéric Auguste Bartholdi, 72000 Le Mans</li>
+        <li><span>Téléphone</span><a href="tel:+33681631432">06 81 63 14 32</a></li>
+        <li><span>E-mail</span><a href="mailto:adeline.reflexes@gmail.com">adeline.reflexes@gmail.com</a></li>
+        <li><span>Publication</span>Directrice de la publication : Adeline Le Bras</li>
+      </ul>
 
-      <h2>Hébergement</h2>
-      <p><mark class="todo">[À compléter : nom ou raison sociale, adresse et numéro de téléphone de l'hébergeur du site]</mark></p>
-
-      <h2>Nature de l'activité</h2>
-      <p>L'intégration des réflexes archaïques est une approche d'accompagnement par le mouvement. Ce n'est pas une pratique médicale ou paramédicale : elle ne pose aucun diagnostic, ne prescrit aucun traitement et ne remplace pas un suivi médical, paramédical ou psychologique.</p>
-
-      <h2>Médiation de la consommation</h2>
-      <p>Conformément aux articles L.612-1 et suivants du Code de la consommation, en cas de litige qui n'aurait pas pu être résolu à l'amiable avec moi, vous pouvez recourir gratuitement au médiateur de la consommation suivant : <mark class="todo">[À compléter : nom, adresse et site internet du médiateur]</mark>.</p>
-
-      <h2>Propriété intellectuelle</h2>
-      <p>Les textes, illustrations et le logo de ce site sont la propriété d'Adeline Le Bras. Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
-      <p>Les logos Arc-en-Flex et RMTI appartiennent à leurs propriétaires respectifs et sont reproduits uniquement pour présenter les formations suivies.</p>
-      <p>Les polices de caractères Outfit et Mulish sont distribuées sous licence SIL Open Font License.</p>
-
-      <h2>Conception et réalisation</h2>
+      <h2>2. Conception et réalisation</h2>
       <p>Site conçu et réalisé par <a href="https://topalemans.fr/" target="_blank" rel="noopener">TOPA</a>.</p>
 
-      <h2>Responsabilité</h2>
-      <p>Les informations de ce site sont données à titre général et indicatif, notamment les âges d'apparition et d'intégration des réflexes, qui varient d'un enfant à l'autre. Elles ne constituent pas un avis médical.</p>
+      <h2>3. Hébergement</h2>
+      <p><mark class="todo">[À compléter : nom ou raison sociale, adresse postale et numéro de téléphone de l'hébergeur du site]</mark></p>
 
-      <h2>Données personnelles</h2>
-      <p>Pour savoir comment vos données sont traitées, consultez la <a href="#confidentialite">politique de confidentialité</a>.</p>
+      <h2>4. Nature de l'activité</h2>
+      <p>L'intégration des réflexes archaïques est une approche d'accompagnement par le mouvement. Ce n'est pas une pratique médicale ou paramédicale : elle ne pose aucun diagnostic, ne prescrit aucun traitement et ne remplace pas un suivi médical, paramédical ou psychologique, avec lequel elle peut s'articuler. Les séances ne sont pas prises en charge par l'Assurance maladie.</p>
+
+      <h2>5. Tarifs</h2>
+      <p>Les tarifs indiqués sur le site sont exprimés en euros, toutes taxes comprises. Ils peuvent évoluer ; le tarif applicable est celui communiqué lors de la prise de rendez-vous.</p>
+
+      <h2>6. Accès au site</h2>
+      <p>Le site est accessible gratuitement, en principe à tout moment. Son accès peut toutefois être interrompu, notamment pour des raisons de maintenance ou en cas de difficulté technique, sans que la responsabilité de l'éditrice puisse être engagée.</p>
+
+      <h2>7. Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus de ce site (textes, illustrations, logo, mise en page) est protégé par le droit d'auteur et appartient à Adeline Le Bras, sauf mention contraire. Toute reproduction, représentation, modification ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constitue une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
+      <p>Les logos Arc-en-Flex et RMTI appartiennent à leurs propriétaires respectifs et sont reproduits uniquement pour présenter les formations suivies. Les polices de caractères Outfit et Mulish sont distribuées sous licence SIL Open Font License.</p>
+
+      <h2>8. Responsabilité</h2>
+      <p>Les informations de ce site sont données à titre général et indicatif, notamment les âges d'apparition et d'intégration des réflexes, qui varient d'un enfant à l'autre. Elles ne constituent pas un avis médical et ne sauraient remplacer une consultation auprès d'un professionnel de santé. Malgré le soin apporté à leur rédaction, elles peuvent contenir des inexactitudes ; l'éditrice ne saurait être tenue responsable de l'usage qui en est fait.</p>
+
+      <h2>9. Liens hypertextes</h2>
+      <p>Ce site contient des liens vers d'autres sites. L'éditrice n'exerce aucun contrôle sur leur contenu et décline toute responsabilité à leur égard. La création d'un lien vers ce site est libre, à condition qu'il ne porte pas atteinte à l'image de l'éditrice et que le site s'ouvre dans une fenêtre distincte, sans être intégré dans un autre site.</p>
+
+      <h2>10. Médiation de la consommation</h2>
+      <p>Conformément aux articles L.612-1 et suivants du Code de la consommation, en cas de litige que nous n'aurions pas pu résoudre ensemble à l'amiable, vous pouvez recourir gratuitement au médiateur de la consommation suivant : <mark class="todo">[À compléter : nom, adresse et site internet du médiateur]</mark>. Le recours au médiateur suppose une réclamation écrite préalable adressée à l'éditrice.</p>
+
+      <h2>11. Données personnelles et cookies</h2>
+      <p>Ce site ne dépose aucun cookie. Pour savoir comment vos données sont traitées et comment exercer vos droits, consultez la <a href="#confidentialite">politique de confidentialité</a>.</p>
+
+      <h2>12. Droit applicable</h2>
+      <p>Les présentes mentions légales sont régies par le droit français. En cas de litige, et à défaut de solution amiable, les tribunaux français sont compétents, dans le respect des règles protectrices applicables aux consommateurs.</p>
     </div>
   </section>
 
@@ -1317,35 +1353,69 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <p class="crumb"><a href="#accueil">Accueil</a><span aria-hidden="true">›</span>Politique de confidentialité</p>
       <h1>Politique de confidentialité</h1>
       <p class="legal-date">Dernière mise à jour : décembre 2026</p>
+      <p class="legal-lead">En résumé : ce site ne dépose aucun cookie, ne mesure pas l'audience et n'enregistre aucune donnée. Les seules informations que je reçois sont celles que vous choisissez de me transmettre, et je ne les utilise que pour vous répondre et vous accompagner.</p>
+      <p>Cette politique explique quelles données personnelles sont traitées, pourquoi, pendant combien de temps et quels sont vos droits, conformément au Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et à la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés.</p>
 
-      <p class="legal-lead">En résumé : ce site ne dépose aucun cookie, ne mesure pas l'audience et n'enregistre aucune donnée. Les seules informations que je reçois sont celles que vous choisissez de m'envoyer par e-mail ou par téléphone.</p>
+      <h2>1. Responsable du traitement</h2>
+      <p>Adeline Le Bras, Cabinet pluridisciplinaire, 11 avenue Frédéric Auguste Bartholdi, 72000 Le Mans.<br>E-mail : <a href="mailto:adeline.reflexes@gmail.com">adeline.reflexes@gmail.com</a> · Téléphone : 06 81 63 14 32.</p>
 
-      <h2>Responsable du traitement</h2>
-      <p>Adeline Le Bras, Cabinet pluridisciplinaire, 11 avenue Frédéric Auguste Bartholdi, 72000 Le Mans. E-mail : <a href="mailto:adeline.reflexes@gmail.com">adeline.reflexes@gmail.com</a>.</p>
+      <h2>2. Ce que fait le site (et ce qu'il ne fait pas)</h2>
+      <ul class="check-list">
+        <li>Aucun cookie, ni de mesure d'audience, ni publicitaire.</li>
+        <li>Aucun outil de suivi, aucun bouton de réseau social.</li>
+        <li>Aucune donnée enregistrée par le site : le formulaire de contact ne transmet rien lui-même, il prépare un message qui s'ouvre dans votre propre messagerie, et c'est vous qui décidez de l'envoyer.</li>
+        <li>Aucun service tiers appelé pendant la visite : les polices et les images sont intégrées au site.</li>
+      </ul>
 
-      <h2>Navigation sur le site</h2>
-      <p>Ce site n'utilise ni cookies, ni outil de mesure d'audience, ni publicité, ni bouton de réseau social. Les polices et les images sont intégrées au site : votre navigateur ne contacte aucun service tiers pendant la visite.</p>
-      <p>Comme pour tout site internet, l'hébergeur peut enregistrer des données techniques de connexion (adresse IP, date et heure, pages demandées) pour assurer le fonctionnement et la sécurité du service.</p>
+      <h2>3. Les données traitées, pourquoi et combien de temps</h2>
+      <div class="dp-grid">
+        <div class="dp-row"><h3>Répondre à vos demandes et organiser un rendez-vous</h3><dl><dt>Données</dt><dd>Nom, adresse e-mail, téléphone, personne concernée par l'accompagnement, contenu de votre message.</dd><dt>Base légale</dt><dd>Mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD).</dd><dt>Conservation</dt><dd>Le temps de traiter votre demande, puis au maximum <mark class="todo">[À compléter : durée, par ex. 3 ans]</mark> après notre dernier contact si aucun accompagnement n'a suivi.</dd></dl></div>
+        <div class="dp-row"><h3>Assurer l'accompagnement</h3><dl><dt>Données</dt><dd>Informations utiles au suivi : histoire, développement et besoins de la personne accompagnée, observations des séances.</dd><dt>Base légale</dt><dd>Votre consentement explicite, que vous pouvez retirer à tout moment (art. 9.2.a du RGPD).</dd><dt>Conservation</dt><dd><mark class="todo">[À compléter : durée de conservation du dossier de suivi]</mark> après la dernière séance.</dd></dl></div>
+        <div class="dp-row"><h3>Facturation et comptabilité</h3><dl><dt>Données</dt><dd>Identité, coordonnées, prestations et paiements.</dd><dt>Base légale</dt><dd>Obligation légale (art. 6.1.c du RGPD).</dd><dt>Conservation</dt><dd>10 ans, conformément à l'article L.123-22 du Code de commerce.</dd></dl></div>
+        <div class="dp-row"><h3>Fonctionnement et sécurité du site</h3><dl><dt>Données</dt><dd>Données techniques de connexion enregistrées par l'hébergeur (adresse IP, date et heure, pages demandées).</dd><dt>Base légale</dt><dd>Intérêt légitime à assurer la sécurité du site (art. 6.1.f du RGPD).</dd><dt>Conservation</dt><dd>Durée fixée par l'hébergeur.</dd></dl></div>
+      </div>
 
-      <h2>Formulaire de contact</h2>
-      <p>Le formulaire n'envoie rien et n'enregistre rien sur le site : il prépare un message qui s'ouvre dans votre propre messagerie. C'est vous qui décidez de l'envoyer.</p>
+      <h2>4. Données de santé et mineurs</h2>
+      <p>Les informations sur la santé ou le développement d'une personne sont des données sensibles. Merci de n'indiquer dans votre premier message que l'essentiel : le reste sera abordé de vive voix, lors du bilan.</p>
+      <p>Lorsque l'accompagnement concerne un enfant mineur, les demandes et le consentement sont donnés par l'un de ses parents ou son représentant légal.</p>
 
-      <h2>Les données que je reçois</h2>
-      <p>Lorsque vous m'écrivez ou m'appelez, je peux recevoir : votre nom, votre adresse e-mail, votre numéro de téléphone, la personne concernée par l'accompagnement et le contenu de votre message.</p>
-      <p>Ces informations servent uniquement à répondre à votre demande et à organiser un éventuel rendez-vous. Ce traitement repose sur les mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</p>
-      <p>Merci de n'indiquer dans votre message que l'essentiel : les informations plus détaillées, notamment sur la santé, seront abordées de vive voix lors du bilan.</p>
-      <p>Lorsque la demande concerne un enfant, elle est faite par l'un de ses parents ou son représentant légal.</p>
+      <h2>5. Qui a accès à vos données ?</h2>
+      <p>Moi seule. Vos données ne sont ni vendues, ni louées, ni cédées, et ne sont jamais utilisées à des fins commerciales ou publicitaires. Elles ne peuvent être transmises qu'aux prestataires techniques strictement nécessaires :</p>
+      <ul class="check-list">
+        <li>la messagerie Gmail, fournie par Google, sur laquelle je reçois vos e-mails ;</li>
+        <li>l'hébergeur du site, pour les seules données techniques de connexion ;</li>
+        <li>le cas échéant, mon expert-comptable, pour les seules données de facturation.</li>
+      </ul>
+      <p>Elles peuvent aussi être communiquées aux autorités si la loi l'impose.</p>
 
-      <h2>Qui a accès à vos données ?</h2>
-      <p>Moi seule. Vos données ne sont ni vendues, ni louées, ni cédées.</p>
-      <p>Les e-mails sont reçus sur une messagerie Gmail, fournie par Google, dont les serveurs peuvent se trouver hors de l'Union européenne. Google adhère au cadre de protection des données UE – États-Unis (Data Privacy Framework).</p>
+      <h2>6. Transferts hors de l'Union européenne</h2>
+      <p>Les serveurs de Google peuvent se trouver hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés : Google adhère au cadre de protection des données UE – États-Unis (Data Privacy Framework), reconnu par la Commission européenne comme offrant un niveau de protection adéquat.</p>
 
-      <h2>Durée de conservation</h2>
-      <p>Les échanges sont conservés le temps de traiter votre demande, puis au maximum <mark class="todo">[À compléter : durée, par ex. 3 ans]</mark> après notre dernier contact si aucun accompagnement n'a suivi.</p>
+      <h2>7. Sécurité</h2>
+      <p>Je prends des mesures raisonnables pour protéger vos données contre la perte, l'accès non autorisé ou la divulgation : accès limité à moi seule et outils protégés par mot de passe. Aucun envoi par internet n'étant totalement sûr, je vous invite à ne pas transmettre par e-mail d'informations dont vous ne souhaitez pas qu'elles circulent.</p>
 
-      <h2>Vos droits</h2>
-      <p>Vous pouvez à tout moment accéder à vos données, les faire rectifier ou effacer, en limiter le traitement, vous y opposer, demander leur portabilité et définir des directives sur leur sort après votre décès. Il suffit de m'écrire à <a href="mailto:adeline.reflexes@gmail.com">adeline.reflexes@gmail.com</a> : je vous réponds dans un délai d'un mois.</p>
-      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou sur <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
+      <h2>8. Cookies</h2>
+      <p>Ce site ne dépose aucun cookie et n'enregistre rien dans votre navigateur. C'est pourquoi aucun bandeau de consentement ne vous est présenté.</p>
+
+      <h2>9. Vos droits</h2>
+      <p>Vous disposez des droits suivants sur vos données :</p>
+      <ul class="rights">
+        <li><strong>Accès</strong> savoir quelles données je détiens et en obtenir une copie ;</li>
+        <li><strong>Rectification</strong> faire corriger des données inexactes ou incomplètes ;</li>
+        <li><strong>Effacement</strong> demander la suppression de vos données, sauf obligation légale de conservation ;</li>
+        <li><strong>Limitation</strong> demander le gel temporaire de leur utilisation ;</li>
+        <li><strong>Opposition</strong> vous opposer à un traitement fondé sur l'intérêt légitime ;</li>
+        <li><strong>Portabilité</strong> recevoir les données que vous m'avez fournies dans un format courant ;</li>
+        <li><strong>Retrait du consentement</strong> à tout moment, sans remettre en cause ce qui a été fait avant ;</li>
+        <li><strong>Directives</strong> définir ce que deviennent vos données après votre décès.</li>
+      </ul>
+      <p>Pour exercer ces droits, écrivez-moi à <a href="mailto:adeline.reflexes@gmail.com">adeline.reflexes@gmail.com</a> ou par courrier à l'adresse du cabinet. Je vous réponds dans un délai d'un mois, qui peut être prolongé de deux mois si la demande est complexe ; je vous en informerai alors. En cas de doute raisonnable sur votre identité, je pourrai vous demander un justificatif.</p>
+
+      <h2>10. Réclamation</h2>
+      <p>Si vous estimez, après m'avoir contactée, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la Commission nationale de l'informatique et des libertés (CNIL) : 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou en ligne sur <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
+
+      <h2>11. Modification de cette politique</h2>
+      <p>Cette politique peut être mise à jour, par exemple en cas d'évolution du site ou de la réglementation. La date de dernière mise à jour figure en haut de cette page.</p>
     </div>
   </section>
 
