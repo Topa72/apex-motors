@@ -669,7 +669,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
 
 /* Chemin illustré (remplace les barres) */
 .frise-scroll { display: none !important; }
-.journey2 { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto auto auto; margin: 10px 0 26px; }
+.journey2 { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto auto auto; margin: 10px 0 26px; }
 .j2-path { position: absolute; left: 4%; right: 4%; top: 50%; height: 80px; transform: translateY(-50%); width: 92%; overflow: visible; pointer-events: none; }
 .j2-path path { fill: none; stroke: url(#j2grad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 13; }
 .j2-stop { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: center; position: relative; min-width: 0; }
@@ -699,6 +699,12 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
 .st-chip small { font-size: .82em; font-weight: 700; opacity: .85; margin-left: 2px; }
 .st-chips + .st-lbl { margin-top: 10px; }
 .j2-txt .st-chips + .st-lbl { margin-top: 8px; }
+
+/* Test : colonnes plus compactes */
+.j2-stop:nth-child(2) .j2-txt { width: calc(200% - 40px); margin-left: 0; text-align: left; }
+.j2-stop:nth-child(2) .st-chip { font-size: .74rem; padding: 4px 9px; }
+.j2-stop:nth-child(2) .j2-txt .st-chips { justify-content: flex-start; }
+.j2-txt .st-chips { gap: 5px; }
 </style>
 </head>
 <body>
