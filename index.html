@@ -666,6 +666,35 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
   .stages { display: block; }
   .frise-legend .l-end { display: none; }
 }
+
+/* Chemin illustré (remplace les barres) */
+.frise-scroll { display: none !important; }
+.journey2 { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px 0 26px; }
+.j2-path { position: absolute; left: 4%; right: 4%; top: 50%; height: 80px; transform: translateY(-50%); width: 92%; overflow: visible; pointer-events: none; }
+.j2-path path { fill: none; stroke: url(#j2grad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 13; }
+.j2-stop { display: grid; grid-template-rows: minmax(210px, auto) auto minmax(150px, auto); justify-items: center; position: relative; min-width: 0; }
+.j2-fig { grid-row: 2; position: relative; width: 118px; height: 118px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 16px 30px -18px rgba(0,60,107,.55); border: 3px solid var(--soft); z-index: 1; transition: transform .3s; }
+.j2-stop:hover .j2-fig { transform: translateY(-4px); }
+.j2-fig svg { width: var(--sz, 88px); height: var(--sz, 88px); }
+.j2-age { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; font-weight: 800; font-size: .78rem; border-radius: 999px; padding: 3px 11px; white-space: nowrap; }
+.j2-stop.birth .j2-age { background: var(--orange-text); }
+.j2-txt { width: 210px; max-width: none; justify-self: start; margin-left: calc((100% - 210px) / 2); text-align: center; padding-inline: 4px; }
+.j2-stop.up .j2-txt { grid-row: 1; align-self: end; padding-bottom: 26px; }
+.j2-stop.down .j2-txt { grid-row: 3; align-self: start; padding-top: 30px; }
+.j2-stop:first-child .j2-txt { margin-left: 0; text-align: left; }
+.j2-stop:first-child .j2-txt .st-chips { justify-content: flex-start; }
+.j2-stop:last-child .j2-txt { margin-left: calc(100% - 210px); text-align: right; }
+.j2-stop:last-child .j2-txt .st-chips { justify-content: flex-end; }
+.j2-txt h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.j2-txt p { font-size: .9rem; color: var(--ink-soft); margin: 0 0 8px; line-height: 1.45; }
+.j2-txt .st-lbl { margin-bottom: 5px; }
+.j2-txt .st-chips { justify-content: center; }
+.j2-txt .st-chip { font-size: .78rem; padding: 4px 10px; }
+@media (max-width: 1000px) {
+  .journey2 { display: none; }
+  .stages { display: block !important; }
+}
+@media (min-width: 1001px) { .stages { display: none !important; } }
 </style>
 </head>
 <body>
@@ -875,7 +904,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <div class="section-head">
         <p class="eyebrow">La frise du développement</p>
         <h2>Chaque réflexe a <span class="hand">son moment</span></h2>
-        <p class="sub">De la grossesse jusqu'à 3 ans, chaque réflexe apparaît puis s'intègre à son rythme, pendant que l'enfant grandit. Cliquez sur un réflexe pour en savoir plus.</p>
+        <p class="sub">De la grossesse jusqu'à 3 ans, chaque réflexe apparaît puis s'intègre à son rythme, pendant que l'enfant grandit. Cliquez sur un réflexe pour découvrir sa fiche.</p>
       </div>
       <div class="frise-scroll">
         <div class="frise" id="frise">
@@ -887,8 +916,9 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
           <div class="frise-rows" id="frise-rows"></div>
         </div>
       </div>
+      <div class="journey2" id="journey2"></div>
       <ol class="stages" id="stages"></ol>
-      <p class="frise-legend"><span class="l-blue">Mouvement</span><span class="l-green">Apprentissages</span><span class="l-orange">Émotions</span><span class="l-end">Intégration</span><em>Repères indicatifs : chaque enfant suit son propre rythme.</em></p>
+      <p class="frise-legend"><span class="l-blue">Mouvement</span><span class="l-green">Apprentissages</span><span class="l-orange">Émotions</span><em>Repères indicatifs : chaque enfant suit son propre rythme.</em></p>
     </div>
   </section>
 
@@ -1265,6 +1295,18 @@ STAGES.forEach(st => {
   stagesEl.appendChild(li);
 });
 stagesEl.querySelectorAll('[data-rx]').forEach(b => b.addEventListener('click', () => { select(+b.dataset.rx); document.getElementById('rx-explorer').scrollIntoView({ behavior: 'smooth' }); }));
+
+/* ---- Chemin illustré (ordinateur) ---- */
+const j2 = document.getElementById('journey2');
+j2.insertAdjacentHTML('beforeend', '<svg class="j2-path" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="j2grad" x1="0" x2="1"><stop offset="0" stop-color="#0085e4"/><stop offset=".5" stop-color="#099e3d"/><stop offset="1" stop-color="#fe9401"/></linearGradient></defs><path d="M0 40 C 60 22, 110 22, 166 40 S 280 58, 333 40 S 450 22, 500 40 S 610 58, 666 40 S 780 22, 833 40 S 950 58, 1000 40"/></svg>');
+STAGES.forEach((st, i) => {
+  const chips = st.ids.map(id => { const k = RX.findIndex(r => r.id === id); return `<button type="button" class="st-chip c-${RX[k].dom}" data-rx="${k}">${RX[k].name}</button>`; }).join('');
+  const d = document.createElement('div');
+  d.className = 'j2-stop ' + (i % 2 ? 'down' : 'up') + (st.birth ? ' birth' : '');
+  d.innerHTML = `<div class="j2-txt"><h3>${st.title}</h3><p>${st.text}</p>${chips ? `<span class="st-lbl">${st.lbl}</span><div class="st-chips">${chips}</div>` : ''}</div><div class="j2-fig" style="--sz:${74 + i * 4}px"><svg viewBox="0 0 100 100" aria-hidden="true">${FIGS[st.fig]}</svg><span class="j2-age">${st.short}</span></div>`;
+  j2.appendChild(d);
+});
+j2.querySelectorAll('[data-rx]').forEach(b => b.addEventListener('click', () => { select(+b.dataset.rx); document.getElementById('rx-explorer').scrollIntoView({ behavior: 'smooth' }); }));
 select(0);
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.jump).scrollIntoView({ behavior: 'smooth' })));
 
