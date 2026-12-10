@@ -638,6 +638,34 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
 /* Étapes : 1 et 2 à gauche, 3 et 4 à droite */
 .steps { grid-template-rows: repeat(2, auto); grid-auto-flow: column; }
 @media (max-width: 640px) { .steps { grid-template-rows: none; grid-auto-flow: row; } .spheres strong { min-width: 0; } }
+
+/* Frise illustrée */
+.frise { padding-top: 132px; padding-right: 44px; min-width: 760px; }
+.frise-bg { top: 132px; right: 44px; }
+.kids { position: absolute; top: 0; left: 170px; right: 44px; height: 126px; }
+.kids::before { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; border-top: 2px dotted #c9d8e6; }
+.kid { position: absolute; bottom: 0; width: 84px; transform: translateX(-50%); text-align: center; }
+.kid svg { width: 84px; height: 84px; display: block; margin: 0 auto 4px; transition: transform .3s; position: relative; }
+.kid:hover svg { transform: translateY(-5px) scale(1.05); }
+.kid span { display: inline-block; font-size: .8rem; font-weight: 800; color: var(--ink-soft); white-space: nowrap; background: #fff; padding: 0 6px; position: relative; }
+.kid.birth span { color: var(--navy); }
+.frise-bg .womb em { display: none; }
+.stages { display: none; list-style: none; margin: 0 0 18px; padding: 0; position: relative; }
+.stages::before { content: ""; position: absolute; left: 41px; top: 40px; bottom: 40px; border-left: 2px dotted #c9d8e6; }
+.stage { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: start; padding-block: 10px; position: relative; }
+.st-fig { width: 84px; height: 84px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; box-shadow: 0 0 0 6px #fff; }
+.st-fig svg { width: 74px; height: 74px; }
+.stage h3 { margin: 4px 0 2px; font-size: 1.15rem; }
+.stage p { margin: 0 0 8px; color: var(--ink-soft); font-size: .95rem; }
+.st-lbl { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin-bottom: 6px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-chip { border: 0; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; color: #fff; }
+.st-chip.c-blue { background: var(--blue-text); } .st-chip.c-green { background: var(--green-text); } .st-chip.c-orange { background: var(--orange-text); }
+@media (max-width: 760px) {
+  .frise-scroll { display: none; }
+  .stages { display: block; }
+  .frise-legend .l-end { display: none; }
+}
 </style>
 </head>
 <body>
@@ -847,18 +875,11 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
       <div class="section-head">
         <p class="eyebrow">La frise du développement</p>
         <h2>Chaque réflexe a <span class="hand">son moment</span></h2>
-        <p class="sub">Les réflexes apparaissent pendant la grossesse puis s'intègrent les uns après les autres. Cliquez sur une ligne pour en savoir plus.</p>
+        <p class="sub">De la grossesse jusqu'à 3 ans, chaque réflexe apparaît puis s'intègre à son rythme, pendant que l'enfant grandit. Cliquez sur un réflexe pour en savoir plus.</p>
       </div>
       <div class="frise-scroll">
         <div class="frise" id="frise">
-          <div class="frise-axis">
-            <span style="left:0">Conception</span>
-            <span style="left:25%" class="birth">Naissance</span>
-            <span style="left:47.5%">6 mois</span>
-            <span style="left:70%">1 an</span>
-            <span style="left:85%">2 ans</span>
-            <span style="left:100%">3 ans</span>
-          </div>
+          <div class="kids" id="kids" aria-hidden="true"></div>
           <div class="frise-bg" aria-hidden="true">
             <div class="womb"><em>Grossesse</em></div>
             <i style="left:25%" class="b"></i><i style="left:47.5%"></i><i style="left:70%"></i><i style="left:85%"></i><i style="left:100%"></i>
@@ -866,6 +887,7 @@ h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.015em; }
           <div class="frise-rows" id="frise-rows"></div>
         </div>
       </div>
+      <ol class="stages" id="stages"></ol>
       <p class="frise-legend"><span class="l-blue">Mouvement</span><span class="l-green">Apprentissages</span><span class="l-orange">Émotions</span><span class="l-end">Intégration</span><em>Repères indicatifs : chaque enfant suit son propre rythme.</em></p>
     </div>
   </section>
@@ -1216,6 +1238,33 @@ function select(i) {
   void panel.offsetWidth; panel.classList.add('swap');
   panel.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => select(current + +b.dataset.step)));
 }
+
+/* ---- Frise illustrée ---- */
+const FIGS = {"fetus": "<circle cx=\"50\" cy=\"52\" r=\"42\" fill=\"#ffe9de\"/><circle cx=\"50\" cy=\"52\" r=\"42\" fill=\"none\" stroke=\"#f6c2ac\" stroke-width=\"2\"/><path d=\"M44 70 C 40 84, 62 88, 70 76\" fill=\"none\" stroke=\"#f09a8a\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"45\" cy=\"60\" rx=\"18\" ry=\"15\" fill=\"#f5c9a3\" transform=\"rotate(-25 45 60)\"/><ellipse cx=\"35\" cy=\"62\" rx=\"8\" ry=\"12\" fill=\"#e3a97f\" transform=\"rotate(-35 35 62)\"/><path d=\"M52 56 L58 50\" fill=\"none\" stroke=\"#e3a97f\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"59\" cy=\"40\" r=\"13\" fill=\"#f5c9a3\"/><path d=\"M51.56 40.65 q2.5 2 5 0M61.44 40.65 q2.5 2 5 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"50.94\" cy=\"44.94\" r=\"2.21\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"67.06\" cy=\"44.94\" r=\"2.21\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M56 45.46 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>", "newborn": "<ellipse cx=\"50\" cy=\"95\" rx=\"30\" ry=\"3\" fill=\"#0b3a63\" opacity=\".08\"/><rect x=\"28\" y=\"62\" width=\"58\" height=\"26\" rx=\"13\" fill=\"#cfe7fb\"/><path d=\"M44 64v22M58 64v22M72 64v22\" stroke=\"#ffffff\" stroke-width=\"3\" opacity=\".8\"/><circle cx=\"26\" cy=\"72\" r=\"14\" fill=\"#f5c9a3\"/><path d=\"M18.18 72.7 q2.5 2 5 0M28.82 72.7 q2.5 2 5 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"17.32\" cy=\"77.32\" r=\"2.3800000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"34.68\" cy=\"77.32\" r=\"2.3800000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M23 77.88 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M12 70 a14 14 0 0 1 27 -2 z\" fill=\"#2b9bea\"/><circle cx=\"26\" cy=\"56\" r=\"3\" fill=\"#2b9bea\"/>", "sit": "<ellipse cx=\"50\" cy=\"95\" rx=\"30\" ry=\"3\" fill=\"#0b3a63\" opacity=\".08\"/><path d=\"M43 82 L30 90\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M57 82 L70 90\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"28\" cy=\"91\" rx=\"5\" ry=\"3\" fill=\"#ffffff\"/><ellipse cx=\"72\" cy=\"91\" rx=\"5\" ry=\"3\" fill=\"#ffffff\"/><rect x=\"36\" y=\"52\" width=\"28\" height=\"34\" rx=\"13\" fill=\"#2fae5a\"/><path d=\"M39 60 L30 74\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M61 60 L70 74\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"38\" r=\"15\" fill=\"#f5c9a3\"/><path d=\"M48 24 q2 -5 6 -2\" fill=\"none\" stroke=\"#6b4528\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"44.3\" cy=\"38.75\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"55.7\" cy=\"38.75\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"40.7\" cy=\"43.7\" r=\"2.5500000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"59.3\" cy=\"43.7\" r=\"2.5500000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M47 44.3 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>", "crawl": "<ellipse cx=\"50\" cy=\"95\" rx=\"30\" ry=\"3\" fill=\"#0b3a63\" opacity=\".08\"/><path d=\"M30 70 L36 90 L18 91\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 70 L62 92\" fill=\"none\" stroke=\"#e3a97f\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"54\" width=\"44\" height=\"22\" rx=\"11\" fill=\"#ffa52b\"/><path d=\"M36 72 L40 90 L24 91\" fill=\"none\" stroke=\"#e3a97f\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M66 68 L70 92\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"78\" cy=\"52\" r=\"14\" fill=\"#f5c9a3\"/><path d=\"M76 39 q2 -5 6 -2\" fill=\"none\" stroke=\"#6b4528\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"72.68\" cy=\"52.7\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"83.32\" cy=\"52.7\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"69.32\" cy=\"57.32\" r=\"2.3800000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"86.68\" cy=\"57.32\" r=\"2.3800000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M75 57.88 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>", "stand": "<ellipse cx=\"50\" cy=\"95\" rx=\"30\" ry=\"3\" fill=\"#0b3a63\" opacity=\".08\"/><path d=\"M45 70 L43 91\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M55 70 L57 91\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"42\" cy=\"92\" rx=\"5\" ry=\"3\" fill=\"#0b3a63\"/><ellipse cx=\"58\" cy=\"92\" rx=\"5\" ry=\"3\" fill=\"#0b3a63\"/><path d=\"M40 52 L26 42\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 52 L74 42\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"44\" width=\"24\" height=\"30\" rx=\"11\" fill=\"#2b9bea\"/><circle cx=\"50\" cy=\"30\" r=\"15\" fill=\"#f5c9a3\"/><path d=\"M48 16 q2 -5 6 -2\" fill=\"none\" stroke=\"#6b4528\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"44.3\" cy=\"30.75\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"55.7\" cy=\"30.75\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"40.7\" cy=\"35.7\" r=\"2.5500000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"59.3\" cy=\"35.7\" r=\"2.5500000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M47 36.3 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>", "walk": "<ellipse cx=\"50\" cy=\"95\" rx=\"30\" ry=\"3\" fill=\"#0b3a63\" opacity=\".08\"/><path d=\"M47 70 L38 91\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M53 70 L62 90\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"36\" cy=\"92\" rx=\"5\" ry=\"3\" fill=\"#0b3a63\"/><ellipse cx=\"64\" cy=\"91\" rx=\"5\" ry=\"3\" fill=\"#0b3a63\"/><path d=\"M44 46 L36 62\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"40\" y=\"40\" width=\"20\" height=\"26\" rx=\"8\" fill=\"#2fae5a\"/><rect x=\"40\" y=\"60\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#0b3a63\"/><path d=\"M56 46 L64 60\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"24\" r=\"15.5\" fill=\"#6b4528\"/><circle cx=\"50\" cy=\"26\" r=\"14\" fill=\"#f5c9a3\"/><path d=\"M35.5 27 A14.5 14.5 0 0 1 64.5 27 Q57.7 19.7 50 20.4 Q45.1 21.8 42.3 16.9 Q38.8 23.2 35.5 27z\" fill=\"#6b4528\"/><circle cx=\"44.68\" cy=\"26.7\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"55.32\" cy=\"26.7\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"41.32\" cy=\"31.32\" r=\"2.3800000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"58.68\" cy=\"31.32\" r=\"2.3800000000000003\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M47 31.88 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>", "run": "<ellipse cx=\"50\" cy=\"95\" rx=\"30\" ry=\"3\" fill=\"#0b3a63\" opacity=\".08\"/><path d=\"M48 66 L36 78 L26 72\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"7.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"71\" rx=\"5\" ry=\"3\" fill=\"#0b3a63\"/><path d=\"M56 66 L66 80 L62 91\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"7.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"64\" cy=\"92\" rx=\"5\" ry=\"3\" fill=\"#0b3a63\"/><path d=\"M48 42 L38 50 L42 58\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(10 52 50)\"><rect x=\"42\" y=\"34\" width=\"20\" height=\"26\" rx=\"8\" fill=\"#ffa52b\"/><rect x=\"42\" y=\"56\" width=\"20\" height=\"12\" rx=\"4\" fill=\"#0b3a63\"/></g><path d=\"M60 42 L70 46 L74 36\" fill=\"none\" stroke=\"#f5c9a3\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"56\" cy=\"20\" r=\"14.5\" fill=\"#6b4528\"/><circle cx=\"56\" cy=\"22\" r=\"13\" fill=\"#f5c9a3\"/><path d=\"M42.5 23 A13.5 13.5 0 0 1 69.5 23 Q63.15 16.15 56 16.8 Q51.45 18.1 48.85 13.549999999999999 Q45.6 19.4 42.5 23z\" fill=\"#6b4528\"/><circle cx=\"51.06\" cy=\"22.65\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"60.94\" cy=\"22.65\" r=\"1.9\" fill=\"#0b3a63\"/><circle cx=\"47.94\" cy=\"26.94\" r=\"2.21\" fill=\"#f59a8c\" opacity=\".55\"/><circle cx=\"64.06\" cy=\"26.94\" r=\"2.21\" fill=\"#f59a8c\" opacity=\".55\"/><path d=\"M53 27.46 q3 3 6 0\" fill=\"none\" stroke=\"#0b3a63\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>"};
+const STAGES = [
+  { fig: 'fetus', pos: 12.5, short: 'Grossesse', title: 'Pendant la grossesse', text: 'Les réflexes se mettent en place, dès la 9e semaine.', lbl: 'Apparaissent', ids: ['moro', 'palmaire', 'rtac', 'galant', 'rtl', 'pieds'] },
+  { fig: 'newborn', pos: 25, short: 'Naissance', birth: true, title: 'À la naissance', text: 'Les réflexes aident le bébé à naître, à téter et à se protéger.', ids: [] },
+  { fig: 'sit', pos: 47.5, short: '6 mois', title: '4 à 6 mois', text: "Le bébé tient sa tête, attrape les objets et s'assoit peu à peu. Le RTSC apparaît.", lbl: "S'intègrent", ids: ['moro', 'palmaire', 'rtac'] },
+  { fig: 'crawl', pos: 60.5, short: '10 mois', title: '9 à 11 mois', text: 'Le temps du quatre pattes.', lbl: "S'intègrent", ids: ['galant', 'rtsc'] },
+  { fig: 'stand', pos: 71.5, short: '1 an', title: 'Vers 1 an', text: 'Les premiers pas. Les réflexes des pieds et le RTL continuent leur travail.', ids: [] },
+  { fig: 'walk', pos: 85, short: '2 ans', title: 'Vers 2 ans', text: "La marche devient sûre.", lbl: "S'intègrent", ids: ['pieds'] },
+  { fig: 'run', pos: 100, short: '3 ans', title: 'Vers 3 ans', text: "L'enfant court, saute et trouve son équilibre.", lbl: "S'intègre", ids: ['rtl'] }
+];
+const kidsEl = document.getElementById('kids');
+const stagesEl = document.getElementById('stages');
+STAGES.forEach(st => {
+  const k = document.createElement('div');
+  k.className = 'kid' + (st.birth ? ' birth' : '');
+  k.style.left = st.pos + '%';
+  k.innerHTML = `<svg viewBox="0 0 100 100">${FIGS[st.fig]}</svg><span>${st.short}</span>`;
+  kidsEl.appendChild(k);
+  const li = document.createElement('li');
+  li.className = 'stage';
+  const chips = st.ids.map(id => { const i = RX.findIndex(r => r.id === id); return `<button type="button" class="st-chip c-${RX[i].dom}" data-rx="${i}">${RX[i].name}</button>`; }).join('');
+  li.innerHTML = `<div class="st-fig"><svg viewBox="0 0 100 100" aria-hidden="true">${FIGS[st.fig]}</svg></div><div><h3>${st.title}</h3><p>${st.text}</p>${chips ? `<span class="st-lbl">${st.lbl}</span><div class="st-chips">${chips}</div>` : ''}</div>`;
+  stagesEl.appendChild(li);
+});
+stagesEl.querySelectorAll('[data-rx]').forEach(b => b.addEventListener('click', () => { select(+b.dataset.rx); document.getElementById('rx-explorer').scrollIntoView({ behavior: 'smooth' }); }));
 select(0);
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.jump).scrollIntoView({ behavior: 'smooth' })));
 
